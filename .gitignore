@@ -1,0 +1,32 @@
+# Виртуальное окружение
+.venv/
+venv/
+
+# Переменные окружения с секретами
+.env
+
+# Кэши и временные файлы
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.piptmp/
+~/.cache/
+
+# Тестовые данные и результаты
+samples/
+debug/
+smoke_*.png
+avatar.png
+
+# Модели и веса
+models/
+storage/
+
+# IDE
+.vscode/
+.idea/
+
+# Системные файлы
+.DS_Store
+Thumbs.db
