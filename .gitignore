@@ -20,7 +20,7 @@ smoke_*.png
 avatar.png
 
 # Модели и веса
-models/
+/models/
 storage/
 
 # IDE
