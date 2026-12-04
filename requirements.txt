@@ -1,4 +1,3 @@
-# ML пайплайн (этап а)
 numpy>=1.26.0,<2.0.0
 opencv-python-headless>=4.9.0
 Pillow>=10.0.0
@@ -10,16 +9,10 @@ diffusers>=0.30.0
 transformers>=4.40.0
 accelerate>=0.30.0
 safetensors>=0.4.0
-
-# Конфигурация
 python-dotenv>=1.0.0
 pydantic-settings>=2.0.0
-
-# API (этап б)
 fastapi>=0.110.0
 uvicorn[standard]>=0.29.0
 python-multipart>=0.0.9
-
-# БД (этап б)
 sqlalchemy>=2.0.0
 psycopg2-binary>=2.9.9
