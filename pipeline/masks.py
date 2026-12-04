@@ -54,7 +54,7 @@ def ensure_torso(rgb: np.ndarray, alpha: np.ndarray, person: np.ndarray,
     x1, y1, x2, y2 = (float(v) for v in bbox)
     fw, fh = x2 - x1, y2 - y1
     cx = (x1 + x2) / 2.0
-    need = int(math.ceil(y2 + ratio * fh)) - h
+    need = ((int(math.ceil(y2 + ratio * fh)) - h) + 7) // 8 * 8
     extra = np.zeros_like(alpha)
     if need <= 0:
         return rgb, alpha, person, extra
