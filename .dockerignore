@@ -1,0 +1,13 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.git/
+storage/
+samples/
+*.jpg
+*.png
+.env
+models/
+hf_cache/
+.pytest_cache/
