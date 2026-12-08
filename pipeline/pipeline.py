@@ -43,10 +43,18 @@ class AvatarPipeline:
         person = masks.person_binary(alpha)
         mark("segment")
 
+        # Сохраняем оригинальную высоту до увеличения
+        h_orig = src.shape[0]
+        h_orig = src.shape[0]
         src, alpha, person, extra = masks.ensure_torso(
             src, alpha, person, face.bbox, cfg.torso_ratio
         )
-        protect = masks.head_protect_mask(src.shape, face.bbox)
+        # Корректируем bbox лица на добавленные пиксели
+        need = src.shape[0] - h_orig
+        face_bbox_adjusted = face.bbox.copy()
+        face_bbox_adjusted[1] += need  # y1
+        face_bbox_adjusted[3] += need  # y2
+        protect = masks.head_protect_mask(src.shape, face_bbox_adjusted)
         clothing = masks.clothing_mask(np.maximum(person, extra), protect)
         inpaint_mask = masks.feather(masks.dilate(clothing, 7), 5)
         mark("masks")

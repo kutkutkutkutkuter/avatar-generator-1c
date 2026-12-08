@@ -62,14 +62,15 @@ def ensure_torso(rgb: np.ndarray, alpha: np.ndarray, person: np.ndarray,
     rgb = cv2.copyMakeBorder(rgb, 0, need, 0, 0, cv2.BORDER_REPLICATE)
     alpha = cv2.copyMakeBorder(alpha, 0, need, 0, 0, cv2.BORDER_CONSTANT, value=0)
     person = cv2.copyMakeBorder(person, 0, need, 0, 0, cv2.BORDER_CONSTANT, value=0)
+    extra = cv2.copyMakeBorder(extra, 0, need, 0, 0, cv2.BORDER_CONSTANT, value=0)
     hn = h + need
 
     xs = np.flatnonzero(alpha[h - 1] > 127)
     if xs.size >= 2:
         xl, xr = float(xs[0]), float(xs[-1])
     else:
-        xl, xr = cx - fw, cx + fw
-    mid, span = (xl + xr) / 2.0, max(xr - xl, fw)
+        xl, xr = cx - 0.8 * fw, cx + 0.8 * fw
+    mid, span = (xl + xr) / 2.0, max(xr - xl, 1.6 * fw)
     pts = np.array([
         [int(xl), h - 1], [int(xr), h - 1],
         [int(mid + 0.75 * span), hn - 1], [int(mid - 0.75 * span), hn - 1],

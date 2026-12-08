@@ -27,11 +27,15 @@ class SuitInpainter:
             self.pipe.enable_attention_slicing()
         else:
             self.pipe.to(cfg.device)
-        self.pipe.enable_vae_slicing()
+# self.pipe.enable_vae_slicing()  # удалено в новых diffusers
         self.pipe.set_progress_bar_config(disable=True)
 
     def run(self, rgb: np.ndarray, mask: np.ndarray, seed: int) -> np.ndarray:
         h, w = rgb.shape[:2]
+        # Привести маску к размеру изображения (фикс broadcast error)
+        mask_img = Image.fromarray(mask).resize((w, h), Image.NEAREST)
+        mask = np.asarray(mask_img)
+        
         generator = self.torch.Generator(device="cpu").manual_seed(seed)
         out = self.pipe(
             prompt=self.cfg.prompt,
